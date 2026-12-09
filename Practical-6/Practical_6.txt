@@ -1,0 +1,181 @@
+Experiment 6
+Implement Linux memory management commands: Overview, free,
+vmstat, Memory Allocation System Calls (malloc, sbrk). Analyse how
+memory is allocated and utilized by running processes.
+Objective:
+To provide students with an in-depth understanding of Linux virtual memory
+management architecture, system-wide memory telemetry commands (free,
+vmstat), user-space memory management (malloc), and low-level kernel
+system calls (brk, sbrk, mmap). Students will learn how Linux allocates,
+tracks, and isolates virtual address spaces across executing processes.
+Learning Outcomes
+By the end of this lab, students will be able to:
+Interpret system-wide memory metrics (total, available, used, buffers,
+●
+page cache, swap) using free and vmstat.
+Differentiate between Virtual Memory Size (VIRT), Resident Set Size
+●
+(RSS), and Shared Memory (SHR) in process execution environments.
+Explain how malloc() uses brk() / sbrk() for small heap allocations and
+●
+mmap() for large anonymous memory mappings.
+Inspect process address space maps using /proc/[pid]/maps and pmap.
+●
+Procedure:
+Introduction:
+Linux implements a Virtual Memory Architecture based on dynamic paging,
+isolating each process inside a contiguous virtual address space.
+● Pages and Page Tables: Virtual memory is divided into fixed-size chunks
+called pages (typically 4 KB). The Memory Management Unit (MMU)
+translates virtual addresses to physical RAM frames using page tables.
+● Lazy Allocation (Demand Paging): Calling memory allocation routines
+does not immediately allocate physical RAM. The OS grants virtual
+memory addresses; physical pages are allocated only when the
+application reads or writes to that address, triggering a minor page fault.
+● Page Cache & Buffers: Unused physical memory is automatically
+utilized by Linux to cache disk blocks (Page Cache) to accelerate file I/O
+operations. This memory is instantly reclaimed if applications demand
+it.
+
+Displays the total amount of free and used physical memory and swap space
+in the system, as well as the buffers and caches used by the kernel.
+Flag Purpose
+Display amounts in human-readable units (M =
+-h
+Megabytes, G = Gigabytes)
+-m Display memory in Megabytes
+-s
+Continuously refresh output every <sec> seconds
+<sec>
+-t Display a total line for RAM + Swap combined
+Understanding free -h Output Fields
+total: Total installed RAM available to the OS.
+●
+used: Memory currently consumed by processes (total - free -
+●
+buff/cache).
+free: Unallocated memory entirely unused by the kernel.
+●
+shared: Memory used mainly by tmpfs (shared memory / IPC).
+●
+buff/cache: Combined memory used by kernel buffers (metadata) and
+●
+
+page cache (file caching).
+available: Estimated RAM available for starting new applications
+●
+without swapping.
+●
+Reports virtual memory statistics, process activity, block I/O, paging, trap
+execution, and CPU activity.
+# Sample: Print 5 updates at 1-second intervals
+Field Breakdown
+Sectio
+Column Description
+n
+Procs r Runnable processes waiting for CPU time
+Processes in uninterruptible sleep (I/O
+b
+blocked)
+
+Sectio
+Column Description
+n
+Memo
+swpd Virtual memory used (KB)
+ry
+buff Memory used as buffers (KB)
+cache Memory used as cache (KB)
+Swap si Memory swapped in from disk per second
+so Memory swapped out to disk per second
+Blocks received from a block device (Read
+IO bi
+KB/s)
+bo Blocks sent to a block device (Write KB/s)
+Syste
+in Interrupts per second (including clock)
+m
+cs Context switches per second
+us, sy, id, User time, System (kernel) time, Idle time,
+CPU
+wa I/O Wait time (%)
+
+Memory Allocation: malloc vs System Calls (brk, sbrk, mmap)
+User applications rarely request memory directly from the Linux kernel.
+Instead, they use C library allocators (glibc malloc).
+brk(void *addr) / sbrk(intptr_t increment):
+Adjusts the location of the program break (the end address of the process
+heap).
+Used by malloc() for small memory allocations (typically < 128 KB by default
+in glibc).
+mmap(..., MAP_ANONYMOUS | MAP_PRIVATE, ...):
+Maps a new block of pages directly into the process's address space outside
+the traditional heap segment.
+Used by malloc() for large allocations (typically ≥ 128 KB). When freed with
+free(), the memory is immediately returned to the OS kernel.
+malloc(size_t size):
+User-space library wrapper that manages pre-allocated memory chunks in pool
+arenas to minimize costly system call overhead.
+Baseline Memory Inspection:Baseline Telemetry.
+Run system-wide memory metrics to establish baseline memory usage before
+running custom programs.
+# View human-readable memory distribution
+
+# Monitor virtual memory activity (1-second intervals for 3 seconds)
+write a c program to demonstrate dynamic memory allocation at runtime using
+malloc(), store and display values in the allocated memory block, and release
+the memory using free().
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+int *ptr, n, i;
+printf("Enter number of elements: ");
+scanf("%d", &n);
+ptr = (int*)malloc(n * sizeof(int));
+if (ptr == NULL)
+{
+printf("Memory allocation failed\n");
+return 1;
+}
+printf("Memory allocated successfully\n");
+for (i = 0; i < n; i++)
+{
+ptr[i] = (i + 1) * 10;
+}
+printf("Allocated memory values:\n");
+for (i = 0; i < n; i++)
+{
+printf("%d ", ptr[i]);
+}
+printf("\n");
+free(ptr);
+printf("Memory released successfully\n");
+return 0;
+
+}
+The program asks for the number of elements, allocates memory
+dynamically using malloc(), stores values and displays them. Finally,
+free() releases the allocated memory.
+Program to Demonstrate sbrk():
+Command:
+The manual page explains how the sbrk() system call changes the
+program break.
+To view the current program break, use:
+strace -e brk ./memory
+This displays the brk() system calls made by the program, if strace is
+installed.
+Analysis of Memory Allocation and Utilization :
+The following commands can be used to analyse memory usage:
+1. free -h – Displays total, used and available memory.
+2. vmstat -s – Displays detailed memory statistics.
+3. vmstat 2 5 – Monitors memory and system activity at regular intervals.
+4. ps -o pid,comm,%mem,rss,vsz -p $$ – Displays memory-related
+information about the current shell process.
+Important Memory Terms:
+
+PID: Process identification number.
+RSS: Physical RAM currently occupied by a process.
+VSZ: Total virtual memory size of a process.
+%MEM: Percentage of physical RAM used by a process.
+Swap: Disk space used as an extension of RAM.
