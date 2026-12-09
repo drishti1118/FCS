@@ -1,0 +1,7 @@
+Practical 5: Process management with fork, exec and wait
+
+Aim
+Create and manage processes with fork(), exec() and wait(), observing parent-child relationships and process lifecycle.
+
+Details
+See Practical_5.txt for the procedures, commands, code examples and results transcribed from the supplied practical PDF.
