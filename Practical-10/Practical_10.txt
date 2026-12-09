@@ -1,0 +1,108 @@
+Experiment 10.
+To understand the basic concepts of cloud computing service models—
+IaaS, PaaS, and SaaS—and perform a simple cloud-based practical
+activity.
+Cloud computing is the delivery of computing services such as storage,
+servers, databases, networking and software over the internet. It allows users
+to access resources without having to maintain their own physical
+infrastructure.
+1. Overview of Cloud Computing
+Cloud computing provides several advantages:
+● Cost Efficiency: Reduces the need to purchase expensive hardware.
+● Scalability: Resources can be increased or decreased according to
+requirements.
+● Accessibility: Services can be accessed from anywhere using the internet.
+● Data Storage: Allows users to store and access data online.
+● Flexibility: Provides different computing resources according to user needs.
+2. Cloud Service Models
+Cloud computing is divided into three major service models.
+A. Infrastructure as a Service (IaaS)
+IaaS provides virtual computing resources such as servers, storage and
+networking over the internet.
+● Users can manage operating systems and applications.
+● The cloud provider manages physical hardware and infrastructure.
+● It provides flexibility and control over computing resources.
+Examples: Amazon EC2, Microsoft Azure Virtual Machines and Google
+Compute Engine.
+B. Platform as a Service (PaaS)
+PaaS provides a platform for developers to build, test and deploy applications
+without managing the underlying infrastructure.
+● Provides development tools and runtime environments.
+
+● Reduces the need to manage servers.
+● Helps developers focus on application development.
+Examples: Google App Engine, Heroku and Microsoft Azure App Service.
+C. Software as a Service (SaaS)
+● Applications can be accessed through a web browser.
+● Users do not need to install or maintain the software.
+● The service provider manages the application and infrastructure.
+Examples: Gmail, Google Drive, Microsoft 365 and Salesforce.
+3. Cloud Deployment Models
+Cloud deployment models describe how cloud infrastructure is made available
+to users.
+A. Public Cloud
+Cloud services are provided over the internet and shared among multiple
+customers.
+Examples: Amazon Web Services (AWS), Microsoft Azure and Google
+Cloud.
+B. Private Cloud
+Cloud infrastructure is dedicated to a single organization. It provides greater
+control over data and resources.
+Example: An organization operating its own private cloud infrastructure.
+C. Hybrid Cloud
+Hybrid cloud combines public and private cloud environments. It allows
+organizations to use both environments according to their requirements.
+Example: An organization storing sensitive information in a private cloud
+while using a public cloud for additional computing resources.
+D. Community Cloud
+Community cloud infrastructure is shared by organizations that have common
+requirements, such as security, policies or objectives.
+Example: Cloud infrastructure shared by government departments or
+healthcare organizations.
+4. Comparison Provides User
+of Cloud Service Responsibility
+Models Model
+
+IaaS Virtual OS, applications
+infrastructure and data
+PaaS Development Applications and
+platform data
+SaaS Ready-to-use Using the
+software application and
+managing user
+data
+5. Hands-on Activities
+Activity 1: Exploring SaaS Using Google Drive
+1. Open Google Drive in a web browser.
+2. Sign in using a Google account.
+3. Create a new folder.
+4. Upload a file to the folder.
+5. Open the file and explore its sharing options.
+This activity demonstrates SaaS because Google Drive provides ready-to-use
+online storage and file management.
+Activity 2: Exploring PaaS Using Google Colab
+1. Open Google Colab.
+2. Create a new notebook.
+3. Enter the following Python program:
+print("Welcome to Cloud Computing")
+print("This program is running online")
+4. Click the Run button.
+5. Observe the output.
+This activity demonstrates a cloud-based development environment where
+programs can be written and executed without setting up a local Python
+environment.
+Activity 3: Exploring IaaS Using AWS
+1. Open the AWS website.
+2. Explore the Amazon EC2 service.
+3. Read about virtual machines called EC2 instances.
+
+4. Explore the available instance types and storage options.
+This activity demonstrates IaaS because AWS provides virtual computing
+infrastructure over the internet.
+Note: There is no need to launch an instance or enter payment details for this
+activity.
+6. Result
+Successfully studied the basic concepts of cloud computing, including IaaS,
+PaaS and SaaS service models and public, private, hybrid and community
+deployment models. Also explored cloud services through practical activities
+using Google Drive, Google Colab and AWS.
