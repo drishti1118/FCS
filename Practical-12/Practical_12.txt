@@ -1,0 +1,60 @@
+Experiment No. 12
+To understand the concept of virtualization by creating and using a
+virtual machine in a virtualization environment.
+Virtualization is a technology that allows multiple virtual computers to run on
+a single physical computer. It uses software called a hypervisor to create and
+manage virtual machines.
+A Virtual Machine (VM) behaves like a physical computer and has its own
+virtual CPU, RAM, storage and operating system.
+1. Overview of Virtualization
+Virtualization provides the following advantages:
+● Resource Sharing: Multiple virtual machines can use the resources of one
+physical computer.
+● Isolation: Each virtual machine operates independently.
+● Flexibility: Different operating systems can run on the same physical
+computer.
+● Cost Efficiency: Reduces the need for multiple physical computers.
+● Testing: Allows users to test applications and operating systems in an
+isolated environment.
+2. Introduction to VirtualBox
+Oracle VirtualBox is a virtualization software that allows users to create and
+run virtual machines on their computers.
+It acts as a hypervisor and provides virtual hardware to guest operating
+systems.
+Important Terms:
+● Host OS: The operating system installed on the physical computer.
+● Guest OS: The operating system installed inside the virtual machine.
+● Hypervisor: Software that creates and manages virtual machines.
+● Virtual Disk: Storage space allocated to a virtual machine.
+3. Creating a Virtual Machine Using VirtualBox
+1. Download and install Oracle VirtualBox.
+2. Download the Ubuntu ISO image.
+
+3. Open VirtualBox and click New.
+4. Enter the virtual machine name as Ubuntu_VM.
+5. Select the Ubuntu ISO image.
+6. Allocate RAM and processor resources.
+7. Create a virtual hard disk.
+8. Review the configuration and finish creating the virtual machine.
+4. Installing the Guest Operating System
+1. Select the newly created virtual machine.
+2. Click Start.
+3. Follow the Ubuntu installation instructions.
+4. Configure the username, password and other settings.
+5. Complete the installation.
+6. Restart the virtual machine and log in to Ubuntu.
+5. Performing Basic Operations in the Virtual Machine
+Open the Ubuntu terminal inside VirtualBox and execute the following
+commands.
+Step 1: Display System Information
+Step 2: Display Current Directory
+Step 3: Create a Directory and File
+Step 4: Write and Display File Contents
+Step 5: Display Memory and Disk Information
+df -h
+
+6. Result
+Successfully understood the concept of virtualization by creating and
+configuring a virtual machine using Oracle VirtualBox. Installed Ubuntu as
+the guest operating system and performed basic Linux operations inside the
+virtual environment.
