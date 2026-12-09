@@ -1,0 +1,44 @@
+Experiment No. 13
+To analyze computer system performance by monitoring CPU utilization,
+memory usage, disk activity, and running processes using Linux system
+monitoring commands such as top, htop, vmstat, iostat, and free.
+1. Introduction
+Linux provides several commands to monitor system performance. These
+commands help us understand how system resources such as CPU, RAM, and
+disk are being used.
+2. CPU and Process Monitoring
+1. Using top
+The top command displays real-time information about running processes and
+system resource usage.
+
+Press q to exit.
+2. Using htop
+The htop command provides an interactive and easy-to-read view of running
+processes, CPU usage, and memory usage.
+Press q to exit.
+3. Memory Monitoring
+1. Using free
+The free command displays the amount of used and available memory.
+
+● free: Displays memory information in KB.
+● free -h: Displays memory in a human-readable format.
+● free -m: Displays memory in MB.
+4. System Performance Monitoring Using vmstat
+The vmstat command displays information about processes, memory, CPU
+activity, and system performance.
+● vmstat: Displays a summary of system activity.
+● vmstat 2 5: Displays system statistics every 2 seconds, 5 times.
+● vmstat -s: Displays detailed memory and system statistics.
+
+5. Disk Activity Monitoring Using iostat
+The iostat command displays CPU statistics and disk input/output activity.
+Install the required package:
+Run the following commands:
+● iostat: Displays CPU and disk statistics.
+● iostat -d: Displays disk utilization statistics.
+● iostat -x: Displays extended disk performance informatio
+
+6. Result
+The performance of the Linux system was analyzed using monitoring
+commands. CPU utilization, memory usage, disk activity, and running
+processes were observed using top, htop, vmstat, iostat, and free.
