@@ -1,0 +1,60 @@
+Experiment No. 11
+To create and configure a cloud-based virtual machine and perform basic
+Linux operations on the virtual machine.
+A Virtual Machine (VM) is a software-based computer that runs on a physical
+computer or cloud infrastructure.
+A cloud-based virtual machine is a VM hosted on a cloud platform. Users can
+access and manage it through the Internet.
+In this experiment, an Ubuntu Linux VM is created using Google Cloud
+Compute Engine.
+1. Overview of Cloud-Based Virtual Machines
+A cloud-based virtual machine provides:
+● Computing Resources: Virtual CPU and RAM.
+● Storage: Virtual disks to store files and applications.
+● Networking: Internet connectivity and network configuration.
+● Remote Access: Access to the machine through SSH or a browser-based
+terminal.
+● Scalability: Resources can be changed according to requirements.
+2. Creating a Virtual Machine Using Amazon EC2
+1. Open the AWS Management Console.
+2. Sign in to your AWS account.
+3. Search for EC2 and open the EC2 dashboard.
+4. Select Launch instance
+5. Enter the instance name as FCS-Linux-VM.
+6. Select Amazon Linux as the operating system.
+7. Choose an instance type marked eligible under your account's Free Tier.
+8. Create or select a key pair if required.
+9. Configure network settings to allow SSH access from your IP address.
+10. Review the settings and select Launch instance.
+11. Wait until the instance state becomes Running and its status checks pass
+3. Connecting to the Virtual Machine
+1. Open the EC2 dashboard.
+2. Select the newly created instance.
+
+3. Click Connect.
+4. Select EC2 Instance Connect.
+5. Click Connect to open the browser-based terminal.
+The terminal provides access to the remote Linux virtual machine.
+4. Performing Basic Linux Operations
+After connecting to the virtual machine, execute the following commands.
+Step 1: Display System Information
+Step 2: Display Current Directory and Files
+Step 3: Create and Manage Directories
+Step 4: Create and View Files
+Step 5: Copy and Rename Files
+Step 6: Display System Information
+df -h
+Step 7: Remove Files and Directories
+
+5. Managing the Virtual Machine
+After completing the practical, the virtual machine can be stopped or
+terminated through the EC2 dashboard.
+● Stop: Shuts down the instance while retaining its attached storage. Some
+resources may continue to incur charges.
+● Terminate: Deletes the instance and is generally irreversible. Some
+associated storage may also be deleted depending on its configuration.
+6. Result
+Successfully created and configured a cloud-based Linux virtual machine
+using Amazon EC2, connected to it remotely and performed basic Linux
+operations involving system information, directory navigation, file
+management and resource monitoring
