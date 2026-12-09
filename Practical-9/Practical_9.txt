@@ -1,0 +1,105 @@
+Experiment 9.
+To create and manage a GitHub repository and synchronize local and
+Objective
+To equip students with core competencies in remote version control
+management using Git and GitHub. This module establishes practical fluency
+in linking local repositories to remote cloud hosts, publishing code snapshots,
+cloning existing repositories, and synchronizing changes across distributed
+development environments.
+Learning Outcomes
+By the end of this lab, students will be able to:
+Create and configure a remote repository on GitHub using the web
+●
+interface.
+Link a local Git repository to a remote tracking server using git remote
+●
+add.
+Publish local commits to a remote branch using git push and set upstream
+●
+tracking with -u.
+Clone a remote repository to create a local working copy using git clone.
+●
+Synchronize local branches with remote updates using git fetch and git
+●
+pull.
+Inspect and manage remote connections using git remote -v.
+●
+Prerequisites & Authentication Note
+Before starting, ensure you have:
+1. Installed Git on your local machine.
+2. A GitHub Account (sign up at github.com).
+3. Authentication Setup: GitHub requires either an SSH Key or a Personal
+Access Token (PAT) for authentication over HTTPS when executing git
+push.
+Procedure
+Creating a Remote Repository on GitHub:GitHub Setup.
+Create an empty target repository on GitHub's web interface to host your
+project code.
+1. Log in to GitHub and click the + icon in the upper-right corner → Select
+New repository.
+
+2. Set Repository name: github-sync-demo.
+3. Choose Public or Private.
+4. Uncheck "Add a README file", "Add .gitignore", and "Choose a
+license" (keeping the remote repository completely empty allows clean
+initial syncing).
+5. Click Create repository.
+6. Copy the provided HTTPS or SSH repository URL (e.g.,
+[https://github.com/username/github-sync-
+demo.git](https://github.com/username/github-sync-demo.git)).
+Creating and Linking Local Repository:Local Initialization.
+Initialize a local directory, commit sample files, and bind the local repository
+to your new GitHub remote.
+# Create and move into project workspace
+# Initialize local Git repository
+# Create initial sample file
+# Stage and commit
+# Ensure current branch is named 'main'
+# Add the remote repository alias named 'origin'
+demo.git
+# Verify remote connection details
+
+Pushing Local Commits to GitHub:Publishing Code.
+Upload your local commits to the remote repository and set the default
+upstream branch.
+# Push local main branch to remote 'origin' and set upstream tracking (-u)
+Note: If prompted for credentials when using HTTPS, enter your GitHub
+username and paste your Personal Access Token (PAT) as the password.
+Cloning the Remote Repository:Replication.
+Simulate working from a second machine by cloning the remote GitHub
+repository into a separate folder.
+# Navigate to home directory
+# Clone the remote repository into a new folder 'cloned_project'
+cloned_project
+# Move into cloned project directory
+# Verify commit history matches original project
+Making Changes in Cloned Copy and Pushing:Simulating Remote Changes.
+Create new commits in the cloned workspace and push them to GitHub.
+# Make modifications inside cloned copy
+# Stage, commit, and push changes
+Pulling Remote Updates to Primary Workspace:Synchronization.
+Return to your original local repository and retrieve the updates pushed from
+the second environment.
+# Return to primary project directory
+
+# Fetch and merge remote changes in a single command
+# Inspect README.md to verify new contents arrived
+# Verify local log updated smoothly
+command and Description
+Command Action Key Options / Notes
+<name> short local alias (usually local repos to
+<url> origin) GitHub/GitLab
+Lists all configured remote Displays fetch and
+aliases and their URLs push endpoints
+<remote> commits to the remote upstream) on first
+<branch> repository push
+Downloads a complete
+<url> [dir] origin remote alias
+up tracking
+Downloads updates from
+<remote> incoming changes
+into working files
+Combination of git
+<remote> and automatically merges
+fetch + git merge
+<branch> them into current branch
